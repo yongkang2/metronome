@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-ssr/
+scripts/shots/
+*.local
+.DS_Store
+Thumbs.db
+tmp-*.mjs
+.vite/

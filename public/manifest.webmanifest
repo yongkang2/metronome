@@ -1,0 +1,17 @@
+{
+  "name": "TEMPO · 节拍器",
+  "short_name": "TEMPO",
+  "description": "液态玻璃网页节拍器：20–300 BPM、重音型、细分、四种音色、渐进练习与常用扫弦节奏型。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2ede6",
+  "theme_color": "#ff9500",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

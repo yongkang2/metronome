@@ -1,0 +1,28 @@
+{
+  "name": "beat-yk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TEMPO · 液态玻璃网页节拍器",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/functional.mjs"
+  },
+  "dependencies": {
+    "glisse": "1.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}
