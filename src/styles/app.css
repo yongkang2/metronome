@@ -324,7 +324,7 @@ h1, h2, p { margin: 0; }
 .appicon svg { width: 16px; height: 16px; }
 
 .titletext { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
-.titletext b { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; }
+.titletext b { font-size: 11.5px; font-weight: 600; letter-spacing: .09em; }
 .titletext span { font-size: 11px; color: var(--label3); }
 
 .tools { justify-self: end; display: flex; gap: 4px; }

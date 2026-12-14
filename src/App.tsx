@@ -621,7 +621,7 @@ export default function App() {
       </div>
 
       <main className="desk">
-        <Glass className="window" role="region" aria-label="ICTUS 练拍节拍器">
+        <Glass className="window" role="region" aria-label="METRONOME 节拍器">
           <Titlebar
             theme={theme}
             muted={settings.muted}

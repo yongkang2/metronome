@@ -1,6 +1,6 @@
-# ICTUS · 练拍 · 液态玻璃网页节拍器
+# METRONOME · 液态玻璃网页节拍器
 
-以 `GUITA_beat` 里的 TEMPO v1.1.3 桌面节拍器为蓝本，重做的浏览器版本（产品名 ICTUS，练拍）：
+以 `GUITA_beat` 里的 TEMPO v1.1.3 桌面节拍器为蓝本，重做的浏览器版本（产品名 METRONOME）：
 
 - **功能与交互 1:1**：20–300 BPM、1–12 拍、四级重音、四种细分、四种音色、渐进提速、预备一小节、收藏、12 个扫弦节奏型、全部快捷键。
 - **材质换成液态玻璃**：界面主体、侧栏、播放键、收藏条、按钮 / 开关 / 滑块 / 分段控制由 [Glisse](https://glisse.kelvinzhang.ca)（MIT）提供。
@@ -43,7 +43,7 @@ scripts/                  本机验收脚本（截图对照 / 功能 / 降级模
 
 1. 仓库设置 → **Settings → Pages → Build and deployment → Source: GitHub Actions**。
 2. 推送到 `main`，`.github/workflows/deploy.yml` 会自动构建并发布。
-3. 访问 `https://yongkang2.github.io/ictus/`。
+3. 访问 `https://yongkang2.github.io/metronome/`。
 
 `vite.config.ts` 里的 `base: './'` 让同一份构建既能在仓库子路径下运行，也能直接本地打开静态文件。用自定义域名时也无需改动。
 

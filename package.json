@@ -1,9 +1,9 @@
 {
-  "name": "ictus",
+  "name": "metronome",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ICTUS · 练拍 · 液态玻璃网页节拍器",
+  "description": "METRONOME · 液态玻璃网页节拍器",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

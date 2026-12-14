@@ -1,6 +1,6 @@
 {
-  "name": "ICTUS · 练拍节拍器",
-  "short_name": "ICTUS",
+  "name": "METRONOME · 节拍器",
+  "short_name": "METRONOME",
   "description": "练琴用的液态玻璃节拍器：20–300 BPM、重音型、细分、四种音色、渐进练习与 12 种扫弦节奏型。",
   "lang": "zh-CN",
   "start_url": "./",
