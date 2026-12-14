@@ -46,8 +46,8 @@ export function Titlebar({
           <AppIcon />
         </span>
         <span className="titletext">
-          <b>TEMPO</b>
-          <span>节拍器</span>
+          <b>ICTUS</b>
+          <span>练拍</span>
         </span>
       </div>
 

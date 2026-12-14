@@ -21,6 +21,7 @@ export function FavoriteToggle({ saved, onToggle }: { saved: boolean; onToggle: 
   return (
     <button
       className="favtoggle"
+      data-press
       type="button"
       aria-pressed={saved}
       aria-label={label}
@@ -47,6 +48,7 @@ export function FavoriteShelf({ favorites, onApply, onRemove }: ShelfProps) {
           <Glass key={f.id} variant="clear" className="favchip">
             <button
               type="button"
+              data-press
               className="favgo"
               title={`${favoriteDetail(f)}（按 ${index + 1}）`}
               aria-label={`应用收藏 ${favoriteDetail(f)}`}
@@ -56,6 +58,7 @@ export function FavoriteShelf({ favorites, onApply, onRemove }: ShelfProps) {
             </button>
             <button
               type="button"
+              data-press
               className="favdel"
               title="删除收藏"
               aria-label={`删除收藏 ${favoriteLabel(f)}`}

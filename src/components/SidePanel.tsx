@@ -48,11 +48,11 @@ export function SidePanel(props: SidePanelProps) {
               <div className="grouphead">
                 <h2>拍号</h2>
                 <div className="stepper">
-                  <button className="stepbtn" type="button" aria-label="减少每小节拍数" disabled={settings.beats <= 1} onClick={() => props.onBeats(settings.beats - 1)}>
+                  <button data-press className="stepbtn" type="button" aria-label="减少每小节拍数" disabled={settings.beats <= 1} onClick={() => props.onBeats(settings.beats - 1)}>
                     −
                   </button>
                   <b>{settings.beats}</b>
-                  <button className="stepbtn" type="button" aria-label="增加每小节拍数" disabled={settings.beats >= 12} onClick={() => props.onBeats(settings.beats + 1)}>
+                  <button data-press className="stepbtn" type="button" aria-label="增加每小节拍数" disabled={settings.beats >= 12} onClick={() => props.onBeats(settings.beats + 1)}>
                     +
                   </button>
                 </div>
@@ -64,6 +64,7 @@ export function SidePanel(props: SidePanelProps) {
                     <button
                       key={i}
                       type="button"
+                      data-press
                       className="acc"
                       data-state={accent}
                       aria-label={`第 ${i + 1} 拍：${ACCENT_LABELS[accent] ?? '常规'}`}
@@ -83,6 +84,7 @@ export function SidePanel(props: SidePanelProps) {
                     <button
                       key={pattern.label}
                       type="button"
+                      data-press
                       className={on ? 'pattern on' : 'pattern'}
                       aria-label={`重音型 ${pattern.label}`}
                       aria-pressed={on}
@@ -228,7 +230,7 @@ export function SidePanel(props: SidePanelProps) {
         )}
 
         <div className="sidebottom">
-          <button className="resetbtn" type="button" onClick={props.onReset}>
+          <button data-press className="resetbtn" type="button" onClick={props.onReset}>
             恢复默认
           </button>
         </div>
@@ -249,6 +251,7 @@ function RhythmRow({ id, name, slots, active, onSelect }: RhythmRowProps) {
   return (
     <button
       type="button"
+      data-press
       className={active ? 'rhythm-item on' : 'rhythm-item'}
       aria-pressed={active}
       aria-label={name}

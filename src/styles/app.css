@@ -135,8 +135,20 @@ h1, h2, p { margin: 0; }
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(142deg, #f0e9e1 0%, #e9e6ea 36%, #dfe6ea 68%, #eee8df 100%);
+  background: linear-gradient(142deg, #f3e6d6 0%, #e5e3ec 34%, #d7e2ec 64%, #f2e7d8 100%);
   z-index: 0;
+}
+
+/* A faint grain gives the glass something to bend; without it a flat
+   gradient looks like paper behind a pane. */
+.wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(96, 84, 70, .05) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: .55;
+  mix-blend-mode: multiply;
 }
 
 .wash {
@@ -148,25 +160,52 @@ h1, h2, p { margin: 0; }
 }
 
 .w1 {
-  width: 54vw; height: 54vw;
-  top: -22vw; left: -10vw;
-  background: radial-gradient(circle, rgba(255, 199, 128, .85), rgba(255, 199, 128, 0) 66%);
+  width: 58vw; height: 58vw;
+  top: -24vw; left: -12vw;
+  background: radial-gradient(circle, rgba(255, 186, 104, .95), rgba(255, 186, 104, 0) 64%);
   animation: drift1 44s var(--soft) infinite alternate;
 }
 
 .w2 {
-  width: 50vw; height: 50vw;
-  right: -14vw; bottom: -24vw;
-  background: radial-gradient(circle, rgba(150, 190, 235, .72), rgba(150, 190, 235, 0) 66%);
+  width: 52vw; height: 52vw;
+  right: -16vw; bottom: -26vw;
+  background: radial-gradient(circle, rgba(126, 176, 232, .8), rgba(126, 176, 232, 0) 64%);
   animation: drift2 52s var(--soft) infinite alternate;
 }
 
 .w3 {
-  width: 34vw; height: 34vw;
-  left: 24vw; bottom: -16vw;
-  background: radial-gradient(circle, rgba(255, 214, 165, .6), rgba(255, 214, 165, 0) 68%);
-  opacity: .35;
+  width: 38vw; height: 38vw;
+  left: 22vw; bottom: -18vw;
+  background: radial-gradient(circle, rgba(255, 208, 150, .7), rgba(255, 208, 150, 0) 66%);
+  opacity: .42;
   animation: drift1 60s var(--soft) infinite alternate-reverse;
+}
+
+/* two soft lobes sitting right behind the window: without colour under the
+   glass, a light wallpaper just reads as a white card. */
+.w5 {
+  width: 62vw; height: 62vw;
+  left: 12vw; top: 10vh;
+  background: radial-gradient(circle, rgba(186, 168, 226, .5), rgba(186, 168, 226, 0) 68%);
+  opacity: .55;
+  animation: drift1 74s var(--soft) infinite alternate;
+}
+
+.w6 {
+  width: 46vw; height: 46vw;
+  right: 6vw; top: 22vh;
+  background: radial-gradient(circle, rgba(142, 198, 214, .45), rgba(142, 198, 214, 0) 68%);
+  opacity: .5;
+  animation: drift2 80s var(--soft) infinite alternate;
+}
+
+/* the cool lobe behind the window, so the glass has a colour edge to bend */
+.w4 {
+  width: 30vw; height: 30vw;
+  right: 8vw; top: -6vw;
+  background: radial-gradient(circle, rgba(168, 198, 226, .55), rgba(168, 198, 226, 0) 66%);
+  opacity: .6;
+  animation: drift2 68s var(--soft) infinite alternate-reverse;
 }
 
 .wallpaper::after {
@@ -222,9 +261,14 @@ h1, h2, p { margin: 0; }
 }
 
 [data-theme="dark"] .window.lg-glass {
-  --lg-glass: rgb(30 30 33 / .78);
-  --lg-blur: 1.5px;
-  --lg-saturate: 1.2;
+  --lg-glass: rgb(28 28 31 / .56);
+  --lg-blur: 3px;
+  --lg-saturate: 1.45;
+  box-shadow:
+    var(--window-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 .5px rgba(255, 255, 255, .1),
+    inset 0 -1px 0 rgba(0, 0, 0, .18);
 }
 
 @keyframes windowIn {
@@ -300,7 +344,6 @@ h1, h2, p { margin: 0; }
 }
 
 .tool.lg-button:hover { color: var(--label); }
-.tool.lg-button:active { transform: scale(.92); }
 .tool.lg-button svg { width: 18px; height: 18px; }
 .tool.lg-button.off { color: var(--label3); }
 .tool.lg-button.active { background-color: var(--fill); color: var(--label); }
@@ -417,7 +460,6 @@ h1, h2, p { margin: 0; }
 
 .favtoggle svg { width: 18px; height: 18px; }
 .favtoggle:hover { color: var(--label); background: var(--fill-soft); }
-.favtoggle:active { transform: scale(.92); }
 .favtoggle[aria-pressed="true"] { color: var(--accent); }
 .favtoggle[aria-pressed="true"] svg { fill: currentColor; }
 
@@ -515,7 +557,6 @@ h1, h2, p { margin: 0; }
 }
 
 .roundbtn:hover { background: var(--fill); color: var(--label); }
-.roundbtn:active { transform: scale(.9); }
 
 .sliderbox { flex: 1; min-width: 0; }
 .sliderbox > * { display: block; width: 100%; }
@@ -564,7 +605,6 @@ h1, h2, p { margin: 0; }
 }
 
 .chip:hover { background: var(--fill); color: var(--label); }
-.chip:active { transform: scale(.96); }
 
 .chip.active {
   background: var(--accent-soft);
@@ -733,7 +773,8 @@ h1, h2, p { margin: 0; }
 }
 
 .play.lg-button:hover { filter: brightness(1.015); }
-.play.lg-button:active { transform: scale(.94); }
+/* Glisse's own darkening sits under our gradient, so dim the whole key. */
+.play.lg-button[data-pressed] { filter: brightness(.95) saturate(1.05); }
 
 .play.lg-button svg {
   position: absolute;
@@ -773,7 +814,6 @@ h1, h2, p { margin: 0; }
   transition: transform .16s var(--spring);
 }
 
-.tap.lg-button:active { transform: scale(.94); }
 .tap.lg-button.tapped { animation: tapPulse .32s var(--spring); }
 .tap b { font-size: 13px; font-weight: 600; letter-spacing: .07em; }
 .tap span { font-size: 9.5px; color: var(--label3); letter-spacing: .12em; }
@@ -795,11 +835,16 @@ h1, h2, p { margin: 0; }
   overflow: hidden;
   box-shadow: none;
   transition: width .38s var(--spring);
-  --lg-glass: rgb(252 252 253 / .58);
-  --lg-blur: 10px;
+  --lg-glass: rgb(252 252 253 / .48);
+  --lg-blur: 12px;
+  --lg-saturate: 1.6;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .4);
 }
 
-[data-theme="dark"] .side.lg-glass { --lg-glass: rgb(40 40 43 / .58); }
+[data-theme="dark"] .side.lg-glass {
+  --lg-glass: rgb(38 38 41 / .54);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .06);
+}
 
 .content.drawer-open .side.lg-glass {
   width: 318px;
@@ -888,7 +933,6 @@ h1, h2, p { margin: 0; }
 }
 
 .stepbtn:hover { background: var(--hover); color: var(--label); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
-.stepbtn:active { transform: scale(.92); }
 .stepbtn:disabled { opacity: .32; cursor: default; pointer-events: none; }
 
 .stepper b {
@@ -920,7 +964,6 @@ h1, h2, p { margin: 0; }
 }
 
 .acc:hover { transform: translateY(-1px); }
-.acc:active { transform: scale(.94); }
 
 .acc::after {
   content: "";
@@ -1415,6 +1458,57 @@ h1, h2, p { margin: 0; }
   .rslot { width: 20px; height: 23px; font-size: 11px; }
   .rgrid .rslot { width: 13px; height: 17px; font-size: 10px; }
   .preptoggle { margin-top: 4px; height: 19px; }
+}
+
+/* ---------- liquid press (custom controls) ---------- */
+
+/* Glisse's buttons already spring under the pointer. These rules give the
+   hand-drawn controls the same behaviour: the surface dips, and a specular
+   highlight blooms exactly where the finger landed. */
+[data-press] {
+  position: relative;
+  isolation: isolate;
+  --press-x: 50%;
+  --press-y: 50%;
+  --press-a: 0;
+  transition:
+    transform .46s var(--spring),
+    background-color .18s var(--soft),
+    color .18s var(--soft),
+    border-color .18s var(--soft),
+    box-shadow .3s var(--soft);
+}
+
+[data-press]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 120px at var(--press-x) var(--press-y), #fff, rgba(255, 255, 255, 0) 68%);
+  opacity: var(--press-a);
+  transition: opacity .14s var(--soft);
+}
+
+[data-press][data-pressed] {
+  --press-a: .46;
+  transform: scale(.95);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .07);
+  transition-duration: .09s, .18s, .18s, .18s, .3s;
+}
+
+[data-press][data-pressed]::before { transition-duration: 0s; }
+
+/* A brighter bloom sits on Glisse's own glass surfaces too — the library's
+   default radial is almost invisible at this size. */
+.lg-glass::after {
+  background: radial-gradient(
+    circle 220px at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgba(255, 255, 255, .1),
+    rgba(255, 255, 255, .045) 46%,
+    transparent 72%
+  );
 }
 
 /* ---------- preference fallbacks ---------- */

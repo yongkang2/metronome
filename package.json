@@ -1,9 +1,9 @@
 {
-  "name": "beat-yk",
+  "name": "ictus",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "TEMPO · 液态玻璃网页节拍器",
+  "description": "ICTUS · 练拍 · 液态玻璃网页节拍器",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

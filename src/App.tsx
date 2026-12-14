@@ -14,6 +14,7 @@ import { useSettings } from './hooks/useSettings';
 import { kit } from './lib/audio';
 import { Metronome } from './lib/metronome';
 import { activeBeatSignal, rhythmSlotSignal, sessionSignal, usePulse } from './lib/pulse';
+import { installLiquidPress } from './lib/press';
 import { coachSeen, markCoachSeen, readStoredTheme, saveTheme } from './lib/storage';
 import { store } from './lib/store';
 import {
@@ -450,6 +451,8 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFullscreen);
   }, []);
 
+  useEffect(() => installLiquidPress(), []);
+
   useEffect(() => {
     const onPageHide = () => store.persistNow();
     window.addEventListener('pagehide', onPageHide);
@@ -612,10 +615,13 @@ export default function App() {
         <span className="wash w1" />
         <span className="wash w2" />
         <span className="wash w3" />
+        <span className="wash w4" />
+        <span className="wash w5" />
+        <span className="wash w6" />
       </div>
 
       <main className="desk">
-        <Glass className="window" role="region" aria-label="TEMPO 节拍器">
+        <Glass className="window" role="region" aria-label="ICTUS 练拍节拍器">
           <Titlebar
             theme={theme}
             muted={settings.muted}
@@ -657,7 +663,7 @@ export default function App() {
               </div>
 
               <div className="tempoctrl">
-                <button className="roundbtn" type="button" aria-label="减速" onClick={() => setBpm(settings.bpm - 1)}>
+                <button className="roundbtn" type="button" data-press aria-label="减速" onClick={() => setBpm(settings.bpm - 1)}>
                   −
                 </button>
                 <div className="sliderbox">
@@ -675,7 +681,7 @@ export default function App() {
                     <span>300</span>
                   </div>
                 </div>
-                <button className="roundbtn" type="button" aria-label="加速" onClick={() => setBpm(settings.bpm + 1)}>
+                <button className="roundbtn" type="button" data-press aria-label="加速" onClick={() => setBpm(settings.bpm + 1)}>
                   +
                 </button>
               </div>
@@ -686,6 +692,7 @@ export default function App() {
                     key={v}
                     type="button"
                     className={v === settings.bpm ? 'chip active' : 'chip'}
+                    data-press
                     aria-label={`${v} BPM`}
                     onClick={() => setBpm(v)}
                   >

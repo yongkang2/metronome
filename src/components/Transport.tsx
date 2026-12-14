@@ -36,6 +36,7 @@ export function Transport({ running, countIn, sessionMain, sessionClock, haloRef
         <span>{sessionClock}</span>
         <button
           className="preptoggle"
+          data-press
           type="button"
           role="switch"
           aria-checked={countIn}
