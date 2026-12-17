@@ -53,6 +53,7 @@ export function Titlebar({
 
       <div className="tools">
         <Button
+          data-press
           ref={settingsRef}
           className={`tool${drawerOpen ? ' active' : ''}`}
           variant="glass"
@@ -65,6 +66,7 @@ export function Titlebar({
           onClick={onSettings}
         />
         <Button
+          data-press
           className="tool"
           variant="glass"
           size="sm"
@@ -74,6 +76,7 @@ export function Titlebar({
           onClick={onTheme}
         />
         <Button
+          data-press
           className={`tool${muted ? ' off' : ''}`}
           variant="glass"
           size="sm"
@@ -87,6 +90,7 @@ export function Titlebar({
           className="tool"
           variant="glass"
           size="sm"
+          data-press
           icon={fullscreen ? <ExitFullscreenIcon /> : <FullscreenIcon />}
           aria-label={fullscreen ? '退出全屏' : '全屏'}
           title={fullscreen ? '退出全屏' : '全屏'}

@@ -9,7 +9,7 @@
 :root {
   --label: #1d1d1f;
   --label2: #6e6e73;
-  --label3: #77777e;
+  --label3: #5f5f66;
   --sep: rgba(60, 60, 67, .14);
   --sep-soft: rgba(60, 60, 67, .08);
   --fill: rgba(120, 120, 128, .16);
@@ -446,7 +446,8 @@ h1, h2, p { margin: 0; }
   flex: none;
   width: 28px;
   height: 28px;
-  margin: 10px 0 0 6px;
+  align-self: center;
+  margin: 0 0 0 6px;
   padding: 0;
   border: 0;
   border-radius: 7px;
@@ -868,17 +869,15 @@ h1, h2, p { margin: 0; }
 
 .side-panel { display: flex; flex-direction: column; min-height: 0; }
 
-/* ---------- side tabs (Glisse segmented) ---------- */
+/* ---------- side tabs (our segmented control) ---------- */
 
-.side-tabs.lg-segmented {
+.side-tabs {
+  --seg-h: 30px;
   width: 100%;
   margin: 2px 0 4px;
-  --lg-tab-height: 30px;
-  --lg-tab-width: 137px;
 }
 
-.side-tabs .lg-tab { font-size: 11.5px; font-weight: 500; }
-.side-tabs .lg-tab[data-selected] { font-weight: 600; }
+.side-tabs .seg-item { font-size: 11.5px; }
 
 /* ---------- groups ---------- */
 
@@ -1029,26 +1028,118 @@ h1, h2, p { margin: 0; }
   font-weight: 600;
 }
 
-/* ---------- Glisse segmented controls in the panel ---------- */
+/* ---------- segmented controls (ours) ---------- */
 
 .segbox { min-width: 0; }
 
-.seg.lg-segmented {
+.seg {
+  --seg-h: 28px;
   width: 100%;
-  --lg-tab-height: 28px;
-  --lg-tab-width: 68px;
-  --lg-segment-track: var(--fill-soft);
 }
 
-.seg .lg-tab { font-size: 11.5px; font-weight: 500; }
-.seg .lg-tab[data-selected] { font-weight: 600; }
+.seg .seg-item { font-size: 11.5px; }
 
-.segsm.lg-segmented {
-  --lg-tab-height: 24px;
-  --lg-tab-width: 46px;
+.segsm {
+  --seg-h: 24px;
 }
 
-.segsm .lg-tab { font-size: 10.5px; }
+.segsm .seg-item { font-size: 10.5px; }
+
+.seg,
+.seg.side-tabs {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--fill-soft);
+}
+
+.seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / var(--n));
+  border-radius: 999px;
+  background: var(--seg-thumb);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .1), inset 0 0 0 .5px rgba(0, 0, 0, .03);
+  transform: translateX(calc(var(--idx, 0) * 100%));
+  transition: transform .22s var(--press-out);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.seg-item {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--seg-h, 28px) - 4px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--label2);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color .16s var(--soft);
+}
+
+.seg-item[aria-checked="true"] { color: var(--label); font-weight: 600; }
+
+.seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- switch (ours) ---------- */
+
+.sw {
+  position: relative;
+  isolation: isolate;
+  width: 58px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  cursor: pointer;
+  transition: background-color .2s var(--soft), box-shadow .2s var(--soft);
+}
+
+.sw-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity .2s var(--soft);
+}
+
+.sw.on .sw-fill { opacity: 1; }
+
+.sw-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .28), inset 0 .5px 0 rgba(255, 255, 255, .65);
+  transition: transform .22s var(--press-out);
+}
+
+.sw.on .sw-thumb { transform: translateX(26px); }
+
+.sw-sm { width: 50px; height: 28px; }
+
+.sw-sm .sw-thumb { width: 22px; height: 22px; }
+
+.sw-sm.on .sw-thumb { transform: translateX(22px); }
+
+.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- trainer ---------- */
 
@@ -1065,9 +1156,7 @@ h1, h2, p { margin: 0; }
 
 .trainerrow .seg { min-width: 0; }
 
-/* ---------- Glisse switches ---------- */
-
-.lg-switch { --lg-scale: calc(25 / 67); }
+/* ---------- sidebottom ---------- */
 
 .sidebottom {
   margin-top: auto;
@@ -1107,7 +1196,7 @@ h1, h2, p { margin: 0; }
 
 .rhythmsound { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--label3); }
 .rhythmsound svg { width: 16px; height: 16px; color: var(--label3); }
-.rhythmsound .lg-switch { --lg-scale: calc(23 / 67); }
+.rhythmsound .sw { width: 50px; height: 28px; }
 
 .rhythm-list {
   display: flex;
@@ -1334,8 +1423,6 @@ h1, h2, p { margin: 0; }
   .side-inner { padding: 14px 18px 12px; }
   .content.drawer-open .side.lg-glass { width: 292px; }
   .side-inner { width: 292px; }
-  .side-tabs.lg-segmented { --lg-tab-width: 124px; }
-  .seg.lg-segmented { --lg-tab-width: 62px; }
   .rhythmslots { gap: 3px; }
   .rhythmslots .rslot { width: 18px; height: 22px; font-size: 10px; }
 }
@@ -1395,16 +1482,17 @@ h1, h2, p { margin: 0; }
     margin-right: auto;
   }
   .presets .chip { padding: 0; text-align: center; }
-  .transport { grid-template-columns: 1fr; gap: 12px; }
+  .transport { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .session { display: none; }
-  .play-spacer { width: 0; }
-  .transportcenter { justify-self: center; }
+  .play-spacer { display: none; }
+  .transportcenter { display: flex; justify-content: center; gap: 14px; }
   .side-inner { padding: 12px 18px 14px; }
   .rhythmlane .rhythmslots .rslot { height: 22px; font-size: 9px; }
 }
 
 /* Phone-sized viewports: drop the window chrome and fill the screen, so a
-   phone never shows a browser window inside a browser window. */
+   phone never shows a browser window inside a browser window. The toolbar
+   stays as a slim strip — settings have to stay reachable, never hidden. */
 @media (max-width: 760px) {
   .wallpaper { display: none; }
   html, body { height: 100%; background: var(--surface); }
@@ -1419,10 +1507,64 @@ h1, h2, p { margin: 0; }
     --lg-glass: var(--surface);
     --lg-blur: 0px;
     --lg-saturate: 1;
+    padding-bottom: env(safe-area-inset-bottom);
   }
-  .titlebar { display: none; }
-  .side.lg-glass { --lg-glass: rgba(252, 252, 253, .92); }
-  [data-theme="dark"] .side.lg-glass { --lg-glass: rgba(34, 34, 36, .94); }
+
+  .titlebar {
+    display: flex;
+    height: 54px;
+    padding: env(safe-area-inset-top) 10px 0;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .traffic { display: none; }
+  .apptitle { display: none; }
+  .tools { gap: 4px; }
+  .tool.lg-button { width: 44px; height: 44px; }
+  .coach { top: 64px; right: 10px; }
+
+  /* Apple's 44 pt minimum touch target, on every tappable control. */
+  .roundbtn { width: 44px; height: 44px; font-size: 20px; }
+  .acc { width: 44px; height: 44px; font-size: 15px; border-radius: 11px; }
+  .acc::after { bottom: 9px; }
+  .stepbtn { width: 44px; height: 40px; font-size: 18px; }
+  .stepper b { min-width: 30px; font-size: 16px; }
+  .chip { height: 42px; padding: 0 16px; font-size: 14px; }
+  .pattern { height: 40px; padding: 0 14px; font-size: 13px; }
+  .rhythm-item { min-height: 48px; padding: 9px 10px; }
+  .rcheck { width: 20px; height: 20px; font-size: 12px; }
+  .rname { font-size: 13.5px; }
+  .favchip.lg-glass { height: 44px; }
+  .favgo { padding: 0 6px 0 12px; font-size: 13px; }
+  .favdel { width: 30px; font-size: 16px; }
+  .favtoggle { width: 44px; height: 44px; }
+  .preptoggle { height: 40px; padding: 0 12px; font-size: 13px; margin-top: 8px; }
+  .resetbtn { font-size: 15px; padding: 6px 0; }
+  .grouphead { min-height: 42px; }
+  .grouphead h2 { font-size: 15px; }
+  .seg .seg-item { font-size: 14px; }
+  .segsm .seg-item { font-size: 13px; }
+
+  .sw { width: 60px; height: 44px; }
+  .sw-thumb { width: 36px; height: 36px; top: 4px; }
+  .sw.on .sw-thumb { transform: translateX(36px); }
+  .sw-sm { width: 52px; height: 44px; }
+  .sw-sm .sw-thumb { width: 36px; height: 36px; }
+  .sw-sm.on .sw-thumb { transform: translateX(36px); }
+
+  /* The rest of the phone-sized controls, each up to the 44 pt minimum. */
+  .chip { height: 44px; }
+  .pattern { height: 44px; }
+  .stepbtn { height: 44px; }
+  .seg, .segsm { --seg-h: 48px; }
+  .resetbtn { height: 44px; }
+  .coach { min-height: 44px; }
+  .coach-open { padding: 10px 12px; min-height: 44px; }
+  .coach-close { width: 44px; height: 44px; }
+  .favdel { width: 44px; }
+
+  .side.lg-glass { --lg-glass: rgba(252, 252, 253, .94); }
+  [data-theme="dark"] .side.lg-glass { --lg-glass: rgba(34, 34, 36, .96); }
 }
 
 /* compact density for shorter laptop displays / window heights */
@@ -1435,9 +1577,9 @@ h1, h2, p { margin: 0; }
   .grouphead h2 { font-size: 12.5px; }
   .stepbtn { width: 26px; height: 24px; }
   .acc { width: 30px; height: 30px; border-radius: 8px; }
-  .seg.lg-segmented { --lg-tab-height: 24px; }
-  .seg .lg-tab { font-size: 11px; }
-  .segsm.lg-segmented { --lg-tab-height: 21px; }
+  .seg { --seg-h: 24px; }
+  .seg .seg-item { font-size: 11px; }
+  .segsm { --seg-h: 21px; }
   .tempoctrl { margin-top: 6px; }
   .presets { margin-top: 8px; }
   .transport { padding-top: 10px; }
@@ -1450,7 +1592,6 @@ h1, h2, p { margin: 0; }
   .favshelf { margin-top: 8px; }
   .favchip.lg-glass { height: 24px; }
   .favgo { font-size: 10.5px; }
-  .side-tabs.lg-segmented { --lg-tab-height: 26px; }
   .rhythmhead { margin-top: 6px; }
   .rhythm-item { min-height: 31px; }
   .rhythm-list { margin-top: 7px; }
@@ -1460,11 +1601,15 @@ h1, h2, p { margin: 0; }
   .preptoggle { margin-top: 4px; height: 19px; }
 }
 
-/* ---------- liquid press (custom controls) ---------- */
+/* ---------- liquid press ---------- */
 
-/* Glisse's buttons already spring under the pointer. These rules give the
-   hand-drawn controls the same behaviour: the surface dips, and a specular
-   highlight blooms exactly where the finger landed. */
+/* Apple's press feedback: the surface dips for a moment and a highlight
+   blooms where the finger landed. It is deliberately short and overshoot
+   free — a spring that wobbles reads as "unstable" under a mouse. */
+:root {
+  --press-out: cubic-bezier(.22, .61, .36, 1);
+}
+
 [data-press] {
   position: relative;
   isolation: isolate;
@@ -1472,11 +1617,12 @@ h1, h2, p { margin: 0; }
   --press-y: 50%;
   --press-a: 0;
   transition:
-    transform .46s var(--spring),
+    transform .18s var(--press-out),
     background-color .18s var(--soft),
     color .18s var(--soft),
     border-color .18s var(--soft),
-    box-shadow .3s var(--soft);
+    box-shadow .2s var(--soft),
+    opacity .12s var(--soft);
 }
 
 [data-press]::before {
@@ -1488,19 +1634,29 @@ h1, h2, p { margin: 0; }
   pointer-events: none;
   background: radial-gradient(circle 120px at var(--press-x) var(--press-y), #fff, rgba(255, 255, 255, 0) 68%);
   opacity: var(--press-a);
-  transition: opacity .14s var(--soft);
+  transition: opacity .12s var(--soft);
 }
 
 [data-press][data-pressed] {
   --press-a: .46;
-  transform: scale(.95);
+  transform: scale(.97);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .07);
-  transition-duration: .09s, .18s, .18s, .18s, .3s;
+  transition-duration: .09s, .18s, .18s, .18s, .2s, .12s;
 }
 
 [data-press][data-pressed]::before { transition-duration: 0s; }
 
-/* A brighter bloom sits on Glisse's own glass surfaces too — the library's
+/* Glisse drives its own press with a per-frame spring that overshoots badly
+   on small controls (a 30 px icon button grows 19 %). Its material is kept;
+   only that spring is switched off and our rules take over the motion. */
+.lg-button,
+.lg-stepper,
+.lg-tab-bar {
+  scale: none !important;
+  translate: none !important;
+}
+
+/* A brighter bloom sits on Glisse's glass surfaces too — the library's
    default radial is almost invisible at this size. */
 .lg-glass::after {
   background: radial-gradient(
@@ -1511,11 +1667,37 @@ h1, h2, p { margin: 0; }
   );
 }
 
+/* ---------- drawer scrim ---------- */
+
+/* Only where the drawer slides over the content (narrow screens) does the
+   area it covers become tappable to close it. */
+.scrim {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    background: rgba(0, 0, 0, .3);
+    opacity: 0;
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .2s var(--soft);
+  }
+
+  .content.drawer-open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 /* ---------- preference fallbacks ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .wash, .window, .stage, .tempo, .tempoctrl, .presets, .transport, .favshelf { animation: none !important; }
-  .switch i, .beatdot, .play svg, .acc, .chip, .roundbtn, .tool.lg-button { transition-duration: .001ms !important; }
+  .wash, .window, .stage, .tempo, .tempoctrl, .presets, .transport, .favshelf, .scrim { animation: none !important; }
+  .sw-thumb, .seg-thumb, .beatdot, .play svg, .acc, .chip, .roundbtn, .tool.lg-button { transition-duration: .001ms !important; }
   #bpm.pop { animation: none !important; }
   .tap.lg-button.tapped { animation: none !important; }
   .coach { animation: none !important; }

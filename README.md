@@ -65,15 +65,32 @@ scripts/                  本机验收脚本（截图对照 / 功能 / 降级模
 
 ```bash
 npm run build
-node scripts/verify.mjs       # 截图（新/旧对照）、交互、帧率、SW、移动端
 node scripts/functional.mjs   # 33 项功能断言
+node scripts/press-trace.mjs  # 按压手感：延迟、释放稳定、过冲、高光跟随
+node scripts/audit.mjs        # 112 格鲁棒性矩阵（视口 × 主题 × 状态）
+node scripts/perf.mjs         # 帧节奏、首屏体积、Service Worker 二次加载
+node scripts/contrast.mjs     # 关键文字的 WCAG 对比度
 node scripts/audio-check.mjs  # 音频节点确实按拍速生成、停止后不再生成
 node scripts/fallbacks.mjs    # 降低透明度 / 降低动态效果 的降级截图
+node scripts/verify.mjs       # 截图对照、交互、SW、移动端
 ```
 
-截图写入 `scripts/shots/`（已忽略提交）。目前在本机 Edge headless、1440×900 下：33 项交互断言全通过；120 BPM 播放 2.1 s 生成 5 个振荡器与 5 段噪声（含提前调度的一拍），停止后不再新增；播放时帧间隔 6.94 ms（≈144 fps）；Service Worker 处于 active；移动端 390×844、1024×768 均无横向溢出。
+截图写入 `scripts/shots/`（已忽略提交）。本机 Edge headless（GPU 渲染）下的实测结果：
 
-**尚未验证**：真实设备上的声音输出与听感、Safari / Firefox 的玻璃降级表现、混合 DPI 双屏、长时间后台运行。这些需要真机复核。
+| 维度 | 指标 | 结果 |
+| --- | --- | --- |
+| 功能 | 33 项断言 | 全通过 |
+| 按压 | 反馈延迟 / 释放稳定 / 释放过冲 / 高光跟随 | 23–37ms / 91–187ms / **1.00（无过冲）** / 误差 ≤1.5% |
+| 鲁棒性 | 7 视口 × 2 主题 × 8 状态 | **112/112 通过**（无溢出、无截断、无重叠、手机命中区 ≥44px、控制台 0 错误） |
+| 性能 | 300 BPM 帧节奏（中位 / P95） | 144.9 / 138.9 fps |
+| 性能 | 首屏 gzip | 117.7 KB（限 120 KB） |
+| 性能 | Service Worker 二次加载 | 1.8 s，`active` |
+| 对比度 | 20 项关键文字 WCAG | 全通过（浅/深主题） |
+| 音频 | 120 BPM × 2.1s | 5 振荡器 + 5 噪声，停止后不再新增 |
+
+按压手感按 Apple 规范实现：按下 90ms 缩到 0.97、松手 180ms 无过冲缓回、高光跟随指针；Glisse 自带的欠阻尼弹簧（小按钮按下放大 19%、释放过冲）已通过禁用其 `scale/translate` 并接管运动来消除。
+
+**尚未验证**：真实设备上的声音输出与听感、Safari / Firefox 的玻璃降级、混合 DPI 双屏、长时间后台运行，以及真机上的按压手感。帧率与按压数据来自 headless GPU 渲染，发布前需在真机复测。
 
 ## 许可与来源
 

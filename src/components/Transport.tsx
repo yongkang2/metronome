@@ -54,6 +54,7 @@ export function Transport({ running, countIn, sessionMain, sessionClock, haloRef
         <div className="playwrap">
           <span className="halo" ref={haloRef} />
           <Button
+            data-press
             className={`play${running ? ' running' : ''}`}
             variant="filled"
             tint="#ff9500"
@@ -64,7 +65,7 @@ export function Transport({ running, countIn, sessionMain, sessionClock, haloRef
             <PauseIcon className="ico-pause" />
           </Button>
         </div>
-        <Button ref={tapRef} className="tap" variant="glass" size="lg" aria-label="按拍速" onClick={handleTap}>
+        <Button ref={tapRef} data-press className="tap" variant="glass" size="lg" aria-label="按拍速" onClick={handleTap}>
           <b>TAP</b>
           <span>拍速</span>
         </Button>

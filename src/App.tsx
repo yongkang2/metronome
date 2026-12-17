@@ -638,6 +638,12 @@ export default function App() {
           />
 
           <div className={drawerOpen ? 'content drawer-open' : 'content'}>
+            {/* On narrow screens the drawer slides over the content, so the
+                area it covers becomes tappable to close it. */}
+            <div
+              className={drawerOpen ? 'scrim' : 'scrim off'}
+              onClick={() => openDrawer(false)}
+            />
             <section className="main">
               <div className="instrument">
                 <div className="stage">

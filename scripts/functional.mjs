@@ -115,7 +115,7 @@ check('6/8 pattern reads 八分音符', (await page.$eval('.meter', (el) => el.t
 
 /* 7 — rhythm tab + lane + off */
 await page.evaluate(() => {
-  [...document.querySelectorAll('.side-tabs .lg-tab')][1]?.click();
+  [...document.querySelectorAll('.side-tabs .seg-item')][1]?.click();
 });
 await sleep(300);
 await page.evaluate(() => {
@@ -149,25 +149,25 @@ await page.click('button[aria-label="设置"]');
 await sleep(400);
 // the rhythm step left the side panel on its second tab; go back to 节拍
 await page.evaluate(() => {
-  [...document.querySelectorAll('.side-tabs .lg-tab')][0]?.click();
+  [...document.querySelectorAll('.side-tabs .seg-item')][0]?.click();
 });
 await sleep(350);
 await page.click('.chip[aria-label="180 BPM"]');
 await sleep(200);
 // Glisse's switch answers pointer events, not synthetic click().
 const swHandle = await page.evaluateHandle(() =>
-  [...document.querySelectorAll('.grouphead')].find((h) => h.textContent.includes('渐进练习'))?.querySelector('.lg-switch'),
+  [...document.querySelectorAll('.grouphead')].find((h) => h.textContent.includes('渐进练习'))?.querySelector('.sw'),
 );
 await swHandle.asElement().click();
 await sleep(350);
-check('trainer switch turns on', (await page.$eval('.lg-switch[aria-checked="true"]', () => true).catch(() => false)) === true);
+check('trainer switch turns on', (await page.$eval('.sw[aria-checked="true"]', () => true).catch(() => false)) === true);
 // Each click re-renders the panel, so the segment handles are re-queried.
 for (const [idx, label] of [
   [0, '2'],
   [1, '+5'],
 ]) {
   const seg = (await page.$$('.segsm'))[idx];
-  const tab = await seg.evaluateHandle((el, text) => [...el.querySelectorAll('.lg-tab')].find((b) => b.textContent === text), label);
+  const tab = await seg.evaluateHandle((el, text) => [...el.querySelectorAll('.seg-item')].find((b) => b.textContent === text), label);
   await tab.asElement().click();
   await sleep(280);
 }
@@ -200,7 +200,7 @@ await page.click('.play');
 await sleep(4000);
 check(
   'trainer switches itself off at or above 240',
-  await page.$eval('.lg-switch[aria-checked="false"]', () => true).catch(() => false),
+  await page.$eval('.sw[aria-checked="false"]', () => true).catch(() => false),
 );
 await page.click('.play');
 await sleep(250);

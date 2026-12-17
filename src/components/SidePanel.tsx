@@ -1,4 +1,6 @@
-import { Glass, SegmentedControl, Slider, Switch } from 'glisse';
+import { Glass, Slider } from 'glisse';
+import { Segmented } from './Segmented';
+import { Switch } from './Switch';
 import type { RefObject } from 'react';
 import { ACCENT_LABELS, PATTERNS, RHYTHMS, SOUND_NAMES, SUB_SHORT, type Settings, type SoundId } from '../lib/types';
 import { slotClass, slotGlyph } from '../lib/rhythm';
@@ -30,16 +32,16 @@ export function SidePanel(props: SidePanelProps) {
   return (
     <Glass id="side" className="side" role="region" aria-label="节拍设置" ref={props.sideRef}>
       <div className="side-inner">
-        <SegmentedControl
+        <Segmented
           className="side-tabs"
-          size="sm"
+         
           items={[
             { value: 'beat', label: '节拍' },
             { value: 'rhythm', label: '节奏型' },
           ]}
           value={tab}
           onValueChange={(v) => props.onTab(v as SideTab)}
-          aria-label="侧栏分类"
+          ariaLabel="侧栏分类"
         />
 
         {tab === 'beat' ? (
@@ -102,10 +104,10 @@ export function SidePanel(props: SidePanelProps) {
                 <h2>细分</h2>
                 <span className="groupvalue">{SUB_SHORT[settings.sub]}</span>
               </div>
-              <SegmentedControl
+              <Segmented
                 className="seg"
-                size="sm"
-                aria-label="拍点细分"
+               
+                ariaLabel="拍点细分"
                 items={[
                   { value: '1', label: '四分' },
                   { value: '2', label: '八分' },
@@ -122,10 +124,10 @@ export function SidePanel(props: SidePanelProps) {
                 <h2>音色</h2>
                 <span className="groupvalue">{SOUND_NAMES[settings.sound]}</span>
               </div>
-              <SegmentedControl
+              <Segmented
                 className="seg"
-                size="sm"
-                aria-label="节拍音色"
+               
+                ariaLabel="节拍音色"
                 items={[
                   { value: 'mech', label: '机械' },
                   { value: 'wood', label: '木鱼' },
@@ -156,16 +158,16 @@ export function SidePanel(props: SidePanelProps) {
             <section className="group">
               <div className="grouphead">
                 <h2>渐进练习</h2>
-                <Switch aria-label="自动提速" checked={settings.trainer} onCheckedChange={props.onTrainer} />
+                <Switch label="自动提速" checked={settings.trainer} onCheckedChange={props.onTrainer} />
               </div>
               {settings.trainer && (
                 <div className="trainer on">
                   <div className="trainerrow">
                     <span>每</span>
-                    <SegmentedControl
+                    <Segmented
                       className="seg segsm"
-                      size="sm"
-                      aria-label="间隔小节"
+                     
+                      ariaLabel="间隔小节"
                       items={[
                         { value: '2', label: '2' },
                         { value: '4', label: '4' },
@@ -179,10 +181,10 @@ export function SidePanel(props: SidePanelProps) {
                   </div>
                   <div className="trainerrow">
                     <span>提速</span>
-                    <SegmentedControl
+                    <Segmented
                       className="seg segsm"
-                      size="sm"
-                      aria-label="每次提速"
+                     
+                      ariaLabel="每次提速"
                       items={[
                         { value: '1', label: '+1' },
                         { value: '2', label: '+2' },
@@ -204,7 +206,7 @@ export function SidePanel(props: SidePanelProps) {
               <h2>常用节奏型</h2>
               <div className="rhythmsound">
                 <RhythmSoundIcon />
-                <Switch aria-label="节奏型声音" checked={settings.rhythmSound} onCheckedChange={props.onRhythmSound} />
+                <Switch label="节奏型声音" size="sm" checked={settings.rhythmSound} onCheckedChange={props.onRhythmSound} />
               </div>
             </div>
             <div className="rhythm-list">
