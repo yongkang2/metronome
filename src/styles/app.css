@@ -1084,6 +1084,10 @@ h1, h2, p { margin: 0; }
   cursor: pointer;
   display: grid;
   place-items: center;
+  /* the white thumb is the selected slot's background; the label has to
+     paint above it, not be buried under it */
+  position: relative;
+  z-index: 1;
   transition: color .16s var(--soft);
 }
 
