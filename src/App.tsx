@@ -446,9 +446,30 @@ export default function App() {
   }, [drawerOpen]);
 
   useEffect(() => {
-    const onFullscreen = () => setFullscreen(!!document.fullscreenElement);
-    document.addEventListener('fullscreenchange', onFullscreen);
-    return () => document.removeEventListener('fullscreenchange', onFullscreen);
+    // Fullscreen API (our button / F key) sets document.fullscreenElement.
+    // Browser-level fullscreen (F11) does not, so it is detected from the
+    // window geometry: with no browser chrome around the viewport,
+    // outerWidth/outerHeight equal innerWidth/innerHeight.
+    const isBrowserFullscreen = () => {
+      const w = window;
+      return w.outerWidth === w.innerWidth && w.outerHeight === w.innerHeight && w.innerWidth >= 640;
+    };
+    const update = () => setFullscreen(!!document.fullscreenElement || isBrowserFullscreen());
+
+    document.addEventListener('fullscreenchange', update);
+    let timer = 0;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(update, 120);
+    };
+    window.addEventListener('resize', onResize);
+    update();
+
+    return () => {
+      document.removeEventListener('fullscreenchange', update);
+      window.removeEventListener('resize', onResize);
+      clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => installLiquidPress(), []);
